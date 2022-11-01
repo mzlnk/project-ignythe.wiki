@@ -272,7 +272,91 @@ io
       ∟ common
       ∟ domain
 ```
+
 ### Create domain objects
+In the next step, let's define some domain objects that will be used in our service.
+```java
+public record Item(UUID id, String name, String description, BigDecimal price) {
+}
+```
+```java 
+public record ItemStock(ShopItem item, int amount) {
+}
+```
+
 ### Create service layer
+Now, we will create our first component that will be responsible for managing our shop items.
+```java
+public class ItemStorage {
+
+    private final ItemRepository itemRepository;
+   
+    ItemStorage(ItemRepository itemRepository) {
+        this.itemRepository = itemRepository;
+    }
+    
+    
+```
+
+```java
+interface ItemRepository {
+
+}
+```
+
+```java
+class StubItemRepository implements ItemRepository {
+
+}
+```
+
+```java
+@Configuration
+class ItemModule {
+
+    @Profile("local")
+    ItemRepository stubItemRepository() {
+        return new StubItemRepository();
+    }
+
+    ItemStorage itemStorage(ItemRepository itemRepository) {
+        return new ItemStorage(itemRepository);
+    }
+}
+```
+
 ### Create API layer
+Once we have the service layer set up, we can expose some REST endpoints by providing proper controller implementation.
+```java
+@RestController
+@RequestMapping(value = "/v1/items")
+class ItemController {
+   
+    private final ItemStorage itemStorage;
+    
+    ItemController(ItemStorage itemStorage) {
+        this.itemStorage = itemStorage;
+    }
+
+    @GetMapping
+    public ResponseEntity<List<ItemDetails>> list() {
+    }
+    
+    @GetMapping("/{id}")
+    public ResponseEntity<ItemDetails> get(@PathVariable UUID id) {
+    }
+
+    @PostMapping
+    public ResponseEntity<ItemDetails> create(@ResponseBody CreateItemRequest createRequest) {
+    }
+
+    @PutMapping
+    public ResponseEntity<ItemDetails> update(@ResponseBody UpdateItemRequest updateRequest) {
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable UUID id) {
+    }
+```
+
 ### Running the application
