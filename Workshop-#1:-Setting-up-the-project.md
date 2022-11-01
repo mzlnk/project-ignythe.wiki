@@ -164,10 +164,27 @@ You can find more information about multi-project build on the [official site](h
 ---
 
 ## Setting up the project 📦
+
 ### Create the first application with Spring Boot
+You can easily create a Spring Boot application in two ways: using Spring Initializr website or creating a project via IDE (IntelliJ IDEA Ultimate only).
+
 #### Spring Initializr
+You can create a Spring Boot application and configure all necessary dependencies using [Spring Initializr site](https://start.spring.io/). Just navigate to the page, enter all necessary information and download the generated ZIP file with the project template that can be open in the IDE.
+
 #### IntelliJ IDEA Ultimate
+If you have IntelliJ IDEA Ultimate (available for Educational License) - you can create the same project template as done via Spring Initializr by native wizard in the IDE itself.
+
+To do so:
+1. Navigate to `File` tab
+2. Click `New` > `Project...`
+3. Choose `Spring Initializr` from `Generators` tab located on the right side of the opened wizard.
+
 ### Create the rest components
+
+In our case, we need to create the following Gradle subprojects for the components:
+- `shop-service`
+- `payment-service`
+- `auth-service`
 
 ---
 
