@@ -189,7 +189,11 @@ In our case, we need to create the following Gradle subprojects for the componen
 ---
 
 ## First steps with Spring Boot 🍀
+
 ### What Spring Boot is
+
+Based on the [official site](https://spring.io/projects/spring-boot), Spring Boot is a framework that allows you to easily create stand-alone, production-grade Spring based app that you can "just run" without any additional code setup. Spring Boot provides a default configuration for different areas such as database management, REST API exposure, observability, etc. via so-called starters that can be added to our project via project dependencies. Therefore it makes web applications development really fast.
+
 ### How Spring Boot works
 #### Application context and beans
 #### Dependency Injection
