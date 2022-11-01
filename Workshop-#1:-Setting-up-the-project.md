@@ -1,8 +1,8 @@
 ## About
 
 ## Review the business requirements
-## What we need to provide
-## How we will achieve it
+### What we need to provide
+### How we will achieve it
 
 ## Setting up the environment
 ### Intellij IDEA
