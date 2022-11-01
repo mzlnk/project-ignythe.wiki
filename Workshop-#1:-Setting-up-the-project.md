@@ -97,14 +97,40 @@ brew install gradle
 #### Windows & Linux
 You can install Gradle manually by following the guide from official page: https://gradle.org/install/
 
-
-
-
 ---
 
 ## Learn Gradle 🐘
+
 ### What Gradle is
+Based on the information found on the official page, Gradle is a tool designed to be flexible enough to build almost any type of software including Java applications.
+
+Really nice overview of Gradle can be found on the [official site](https://docs.gradle.org/current/userguide/what_is_gradle.html)
+
 ### Review Gradle-related files
+Gradle project consists of two files that are responsible for configuration: `settings.gradle` and `build.gradle`. Optionally, it can also include the `buildSrc` directory that consists of shared configuration if we have multiple subprojects build.
+
+Sample `settings.gradle` file:
+```gradle
+rootProject.name = 'gradle-sandbox'
+include('app-one', 'app-two', 'app-three')
+```
+
+Sample `build.gradle` file:
+```gradle
+plugins {
+    id 'java'
+}
+
+dependencies {
+    implementation 'org.apache.commons:commons-lang3:3.12.0'
+    implementation project(':libraries:library-one')
+}
+
+application {
+    mainClass = 'io.mzlnk.projectignythe.appone.Application' 
+}
+```
+
 ### Gradle plugins
 ### Gradle tasks
 ### Gradle subprojects
