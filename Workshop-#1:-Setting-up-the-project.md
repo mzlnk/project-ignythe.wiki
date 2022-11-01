@@ -159,6 +159,8 @@ Gradle is a task-based build tool. It means that we are creating or using tasks 
 ### Gradle subprojects
 Gradle supports nested subprojects so it is possible to create a mono repo with several applications configured under one Gradle project.
 
+You can find more information about multi-project build on the [official site](https://docs.gradle.org/current/userguide/multi_project_builds.html)
+
 ---
 
 ## Setting up the project 📦
