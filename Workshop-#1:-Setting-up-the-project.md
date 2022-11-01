@@ -258,6 +258,20 @@ public class PaymentModule {
 ---
 
 ## Building first REST API with Spring Boot ☑️
+First of all, we will provide an implementation for `shop-service`.
+
+### Create project structure
+In the beginning let's create a project structure. We will follow the domain-like approach, so the package structure will look like the following one:
+```
+io
+∟ mzlnk
+  ∟ projectignythe
+    ∟ shop
+      ∟ api
+      ∟ application
+      ∟ common
+      ∟ domain
+```
 ### Create domain objects
 ### Create service layer
 ### Create API layer
