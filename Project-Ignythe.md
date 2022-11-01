@@ -1,6 +1,4 @@
-# Project Ignythe
-
-List of workshops:
+## List of workshops:
 - [Workshop #1: Setting up the project](https://github.com/mzlnk/project-ignythe/wiki/Workshop-%231:-Setting-up-the-project)
 - Workshop #2: Connecting to the database
 - Workshop #3: Enhancing API layer
