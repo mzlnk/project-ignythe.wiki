@@ -2,7 +2,20 @@
 
 ## Review the business requirements 👀
 ### What we need to provide
+We need to create a system for a store that provides the possibility to buy items via store website.
+
+**Requirements:**
+
+A customer should:
+- log in via 3rd party auth provider (e.g. Google, Facebook)
+- browse shop items
+- add items to the shopping cart
+- make an order
+- pay for the order
+
+
 ### How we will achieve it
+This is a sample system architecture that we will implement to fulfill the mentioned business requirements:
 
 ## Setting up the environment 🛠
 ### Intellij IDEA
