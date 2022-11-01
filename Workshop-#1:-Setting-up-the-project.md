@@ -1,5 +1,7 @@
 ## About 📝
 
+---
+
 ## Review the business requirements 👀
 ### What we need to provide
 We need to create a system for a store that provides the possibility to buy items via store website.
@@ -16,13 +18,89 @@ A customer should:
 
 ### How we will achieve it
 This is a sample system architecture that we will implement to fulfill the mentioned business requirements:
+[TBD: PlantUML diagram here]
+
+---
 
 ## Setting up the environment 🛠
+Before we start, we need to have several tools installed on our machines.
+
 ### Intellij IDEA
+Official page:
+https://www.jetbrains.com/idea/
+
+Download:
+https://www.jetbrains.com/idea/download
+
+Free Educational Licence (for students):
+https://www.jetbrains.com/community/education/#students
+
+
 ### Java
+
+#### MacOS
+You can install Java using `brew` ([official page](https://brew.sh/)):
+```bash
+brew install openjdk
+```
+```bash
+brew install openjdk@17
+```
+
+#### Windows
+1. Download OpenJDK from the official page: https://jdk.java.net
+    - Java 19: https://jdk.java.net/19
+    - Java 17: https://jdk.java.net/archive/
+2. Extract ZIP to `Program Files/Java` directory
+3. Set up the environment variables:
+    - Go to `This PC` > `Advanced System Settings` > `Advanced` tab > `Environment variables`
+    - Add OpenJDK `/bin` directory path to `Path` environment variable
+    - Add `JAVA_HOME` environment variable that points to OpenJDK home directory
+
+#### Linux
+1. Download OpenJDK from the official page: https://jdk.java.net
+    - Java 19: https://jdk.java.net/19
+    - Java 17: https://jdk.java.net/archive/
+2. Extract `tar.gz` file using command: `tar -xvf <openjdk_tar_gz_file>`
+3. Move the extracted directory using command: `sudo mv <extracted_directory> /opt/`
+4. Update environment variables via `~/.bashrc` file by adding the following lines at the end of the file:
+```bash
+export JAVA_HOME=/opt/<extracted_directory>
+export PATH=$PATH:$JAVA_HOME/bin
+```
+
 ### Git
+
+#### MacOS
+You can install Git on MacOS using `brew`:
+```bash
+brew install git
+```
+
+#### Windows
+You can install Git on Windows using an installer from official page: https://git-scm.com/download/win
+
+#### Linux (Debian/Ubuntu)
+You can install Git on Debian/Ubuntu using `apt`:
+```bash
+sudo apt-get install git-all
+```
+
 ### Gradle
 
+#### MacOS
+You can install Gradle using `brew`:
+```bash
+brew install gradle
+```
+
+#### Windows & Linux
+You can install Gradle manually by following the guide from official page: https://gradle.org/install/
+
+
+
+
+---
 
 ## Learn Gradle 🐘
 ### What Gradle is
@@ -31,6 +109,7 @@ This is a sample system architecture that we will implement to fulfill the menti
 ### Gradle tasks
 ### Gradle subprojects
 
+---
 
 ## Setting up the project 📦
 ### Create the first application with Spring Boot
@@ -38,6 +117,7 @@ This is a sample system architecture that we will implement to fulfill the menti
 #### IntelliJ IDEA Ultimate
 ### Create the rest components
 
+---
 
 ## First steps with Spring Boot 🍀
 ### What Spring Boot is
@@ -47,6 +127,7 @@ This is a sample system architecture that we will implement to fulfill the menti
 #### Inversion of Control
 ### First app run
 
+---
 
 ## Building first REST API with Spring Boot ☑️
 ### Annotations, annotations, and annotations
