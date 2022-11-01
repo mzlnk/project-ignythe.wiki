@@ -132,8 +132,32 @@ application {
 ```
 
 ### Gradle plugins
+Gradle plugins are used to provide out-of-the-box useful configuration to our projects (e.g. running tests with JUnit or Spock). We can use external 3rd party plugins found on the Maven central repository or create our own under `buildSrc` directory.
+
+Sample custom plugin:
+```gradle
+plugins {
+    id 'java' 
+}
+
+repositories {
+    mavenCentral() 
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.8.2' 
+}
+
+tasks.named('test') {
+    useJUnitPlatform() 
+}
+```
+
 ### Gradle tasks
+Gradle is a task-based build tool. It means that we are creating or using tasks in our project that are run in proper order to achieve the expected result (e.g. build the executable JAR). 
+
 ### Gradle subprojects
+Gradle supports nested subprojects so it is possible to create a mono repo with several applications configured under one Gradle project.
 
 ---
 
