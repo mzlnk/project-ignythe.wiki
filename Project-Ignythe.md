@@ -24,26 +24,18 @@
 Project Ignythe is a set of workshops for BIT Java classes that are part of [BIT Scientific Research Group](https://knbit.edu.pl/) at AGH UST in Poland. The workshops are about learning to build Java applications using Spring Boot framework and other widely used tools to create a system divided into multiple services that fulfill sample business requirements.
 
 You can find here information about the topics such as:
-- Java
-- Groovy
-- Spring Boot
-- Spring Security
-- Spring JPA
-- Flyway
-- Gradle
-- PostgreSQL/H2 databases
-- Swagger
-- Spock
-- Micrometer
-- Grafana
-- Prometheus
+- Java, Groovy, Spock
+- Git, Gradle
+- Spring Boot, Spring Security, Spring JPA
+- Flyway, PostgreSQL/H2 databases
+- Swagger, REST API
+- Micrometer, Grafana, Prometheus
 - RabbitMQ
 - OAuth2
 - and more!
 
 
-
-## List of workshops
+## List of workshops 📝
 - [Workshop #1: Setting up the project](https://github.com/mzlnk/project-ignythe/wiki/Workshop-%231:-Setting-up-the-project)
 - [Workshop #2: Connecting to the database](https://github.com/mzlnk/project-ignythe/wiki/Workshop-%232:-Connecting-to-the-database)
 - [Workshop #3: Enhancing API layer](https://github.com/mzlnk/project-ignythe/wiki/Workshop-%233:-Enhancing-API-layer)
@@ -51,3 +43,9 @@ You can find here information about the topics such as:
 - [Workshop #5: Securing API](https://github.com/mzlnk/project-ignythe/wiki/Workshop-%235:-Integration-between-systems)
 - [Workshop #6: Integration between systems](https://github.com/mzlnk/project-ignythe/wiki/Workshop-%236:-Securing-API)
 - [Workshop #7: Observability](https://github.com/mzlnk/project-ignythe/wiki/Workshop-%237:-Observability)
+
+
+## Credits
+This project is under MIT licence so feel free to use it for your personal purposes ;)
+
+Created by Marcin Zielonka
