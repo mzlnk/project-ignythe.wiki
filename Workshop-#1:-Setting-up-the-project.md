@@ -24,7 +24,8 @@ A customer should:
 
 ### How we will achieve it
 This is a sample system architecture that we will implement to fulfill the mentioned business requirements:
-[TBD: PlantUML diagram here]
+
+🚧 _This part will be available after workshops_ 🚧
 
 ---
 
