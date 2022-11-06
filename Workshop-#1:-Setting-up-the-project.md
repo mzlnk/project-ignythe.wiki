@@ -173,10 +173,233 @@ Gradle supports nested subprojects so it is possible to create a mono repo with 
 
 You can find more information about multi-project build on the [official site](https://docs.gradle.org/current/userguide/multi_project_builds.html)
 
-### Sample gradle multi-project build
+### Sample gradle multi-project build 🎥
 
-🚧 _This part will be available after workshops_ 🚧
+*🎥 This part was done during live coding during workshops 🎥*
 
+#### Creating gradle multi-project skeleton
+Let's create a sample gradle multi-project build called `gradle-sandbox` that will contain two Java applications and two Java libraries.
+
+The final project will look like this:
+```
+gradle-sandbox
+∟ app-one
+  ∟ src
+  ∟ build.gradle
+∟ app-two
+  ∟ src
+  ∟ build.gradle
+∟ libraries
+  ∟ library-one
+    ∟ src
+    ∟ build.gradle
+  ∟ library-two
+    ∟ src
+    ∟ build.gradle
+∟ settings.gradle
+```
+
+As we can see - our project will consist of:
+- one root project `gradle-sandbox`
+- two subprojects for apps: `app-one` and `app-two`
+- one subproject for libraries directory `libraries`
+- two subprojects for actual libraries: `library-one` and `library-two`
+
+To achieve our goal using gradle itself (without IntelliJ support) we need to:
+
+1. Create directory `gradle-sandbox`
+2. Create gradle project:
+   ```bash
+   gradle init
+   ```
+3. Follow the Gradle wizard:
+   - for type of the project to generate - select `1: basic`
+   - for build script DSL - select `1: Groovy`
+   - for rest options select the default values
+4. The `gradle init` task will generate:
+   - `gradle` directory that contains gradle wrapper
+   - `.gitignore` and `.gitattributes`
+   - `gradlew` and `gradlew.bat` (executables to use gradle wrapper)
+   - `build.gradle`
+   - `settings.gradle`
+5. Create the following directories inside our project root directory `gradle-sandbox` for subprojects:
+   - `/app-one`
+   - `/app-two`
+   - `/libraries/library-one`
+   - `/libraries/library-two`
+6. In both app and library directories create:
+   - `build.gradle` file
+   - `src/main/java` directory that will contain our java files
+   - `src/test/java` directory that will contain our java files for tests
+7. In apps `build.gradle` files write the following content:
+   ```gradle
+   plugins {
+       // apply the application plugin to add support for building a CLI application in Java:
+       id 'application'
+   }
+
+   repositories {
+       // use Maven Central for resolving dependencies:
+       mavenCentral()
+    }
+
+    dependencies {
+        // use JUnit Jupiter for testing:
+        testImplementation 'org.junit.jupiter:junit-jupiter:5.8.2'
+    }
+
+    application {
+        // define the main class for the application:
+        mainClass = 'gradle.sandbox.app.one.AppOne' // for app-two: 'gradle.sandbox.app.two.AppTwo'
+    }
+
+    // we need to access the task 'test' to configure JUnit:
+    tasks.named('test') {
+        // Use JUnit Platform for unit tests:
+        useJUnitPlatform()
+    }
+   ```
+8. In libraries `build.gradle` files write the following content:
+    ```gradle
+    plugins {
+        // Apply the application plugin to add support for building a CLI application in Java.
+        id 'java'
+    }
+    
+    repositories {
+        // Use Maven Central for resolving dependencies.
+        mavenCentral()
+    }
+    
+    dependencies {
+        // Use JUnit Jupiter for testing.
+        testImplementation 'org.junit.jupiter:junit-jupiter:5.8.2'
+    }
+    
+    tasks.named('test') {
+        // Use JUnit Platform for unit tests.
+        useJUnitPlatform()
+    }
+    ```
+9. In `settings.gradle` file located in project root directory write the following content:
+    ```gradle
+    // define name for the build (if not present - name will be taken from its directory name)
+    rootProject.name = 'gradle-sandbox'
+    
+    // define subprojects here
+    include(
+            'app-one',
+            'app-two',
+            'libraries:library-one',
+            ':libraries:library-two'
+    )
+    ```
+10. To check if you configured everything correctly run the following command from project root directory:
+    ```bash
+    gradle -q project
+    ```
+    You should see the following output:
+    ```bash
+    ------------------------------------------------------------
+    Root project 'gradle-sandbox'
+    ------------------------------------------------------------
+
+    Root project 'gradle-sandbox'
+    +--- Project ':app-one'
+    +--- Project ':app-two'
+    \--- Project ':libraries'
+         +--- Project ':libraries:library-one'
+         \--- Project ':libraries:library-two'
+    ```
+
+#### Adding external library to the project as a dependency
+Now, let's add external dependency for `app-two` - Guava library from Google. To do so, let's edit our `/app-two/build.gradle` file and add proper dependency:
+```gradle
+dependencies {
+    // ...
+
+    // This dependency is used by the application.
+    implementation 'com.google.guava:guava:31.0.1-jre'
+}
+```
+
+Now, we can use the library in our application code
+```java
+package gradle.sandbox.app.two;
+
+import com.google.common.collect.Lists;
+
+import java.util.List;
+
+public class AppTwo {
+
+    public static void main(String[] args) {
+        // we used the linked external library in build.gradle here:
+        List<Character> characters = Lists.charactersOf("app-two");
+
+        System.out.println("Hello World from app-two!");
+    }
+
+}
+```
+
+
+#### Adding internal library moduke to the project as a dependency
+We can also used gradle modules as a dependencies for other ones. As an example - we will add `library-one` as a dependency for `app-one` to use functionalities provided by the `library-one`
+
+1. Create some util method that the `library-one` will provide
+   ```java
+    package gradle.sandbox.library.one;
+    
+    public class LibraryOneUtil {
+    
+        public void hello() {
+            System.out.println("Hello from library-one!");
+        }
+    
+    }
+   ```
+2. Add `library-one` as a dependency in app-one `build.gradle` file:
+   ```gradle
+    dependencies {
+        // use the internal library created as a gradle subproject:
+        implementation(project(":libraries:library-one"))
+    
+        // ...
+    }
+    ```
+3. Now we can use libraries functionalities in `app-one` application code:
+   ```java
+    package gradle.sandbox.app.one;
+    
+    import gradle.sandbox.library.one.LibraryOneUtil;
+    
+    public class AppOne {
+    
+        public static void main(String[] args) {
+            // we used the linked internal library in build.gradle here:
+            var util = new LibraryOneUtil();
+            util.hello();
+    
+            System.out.println("Hello World from app-one!");
+        }
+    
+    }   
+   ```
+
+#### Building the project
+To build the whole project - just run the following command from the root project directory:
+```bash
+gradle clean build
+```
+To see what tasks are executed and in which order - add `--info` parameter to the command.
+
+
+#### Running tests
+To run all tests from all subprojects - run the following command from the root project directory:
+```bash
+gradle check
+```  
 ---
 
 ## Setting up the project 📦
