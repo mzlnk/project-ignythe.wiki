@@ -429,9 +429,23 @@ In our case, we need to create the following Gradle subprojects for the componen
 - `payment-service`
 - `auth-service`
 
-...
+#### Creating module for `shop-service`
+Due to the fact that we want to create a module in our gradle project (called `project`), we will use New Module wizard from IntelliJ instead of New Project wizard:
+1. Right-click on `project` directory in Project Explorer and choose `New`->`Module`:
+   ![Screenshot 2022-11-06 at 20 45 22](https://user-images.githubusercontent.com/44784576/200191640-6a3deada-0bdc-4527-9ea8-2fb3622a0bf2.png)
+2. Choose `Spring Initializr` from `Generators` tab and provide all necessary information:
+   ![Screenshot 2022-11-06 at 20 47 31](https://user-images.githubusercontent.com/44784576/200191725-001ead25-9103-4109-b0b7-ded7f540cf9f.png)
+3. In next step choose dependencies you need (for now we will use only `Spring Web` one) and click `Create`:
+   ![Screenshot 2022-11-06 at 20 49 16](https://user-images.githubusercontent.com/44784576/200191788-bddcf936-63cd-43b5-8b0b-cfea52162cc1.png)
 
-🚧 _This part will be available after workshops_ 🚧
+We will do the same for `payment-service` and `auth-service`, so our `project` directory should look like this:
+```
+project-ignythe
+∟ project
+  ∟ auth-service
+  ∟ payment-service
+  ∟ shop-service
+```
 
 ---
 
@@ -510,14 +524,13 @@ First of all, we will provide an implementation for `shop-service`.
 ### Create project structure
 In the beginning let's create a project structure. We will follow the domain-like approach, so the package structure will look like the following one:
 ```
-io
-∟ mzlnk
-  ∟ projectignythe
-    ∟ shop
-      ∟ api
-      ∟ application
-      ∟ common
-      ∟ domain
+project
+∟ ignythe
+  ∟ shopservice
+    ∟ api
+    ∟ application
+    ∟ common
+    ∟ domain
 ```
 
 ### Create domain objects
