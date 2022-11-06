@@ -27,10 +27,11 @@ A customer should:
 - pay for the order
 
 
-### How we will achieve it
-This is a sample system architecture that we will implement to fulfill the mentioned business requirements:
+### How we will achieve it 🎥
+*🎥 This part was done during live coding during workshops 🎥*
 
-🚧 _This part will be available after workshops_ 🚧
+This is a sample system architecture that we will implement to fulfill the mentioned business requirements:
+![shop-system-architecture (1)](https://user-images.githubusercontent.com/44784576/200196414-9a7fbcfc-760f-40fa-8053-5a0be90d1660.png)
 
 ---
 
