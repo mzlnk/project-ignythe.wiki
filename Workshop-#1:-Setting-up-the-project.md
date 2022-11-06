@@ -6,6 +6,11 @@ Workshop #1 is about setting up both the local environment for development and t
 - Gradle basics
 - Spring Boot basics
 
+
+## Source code 🗃
+
+You can find the source code that represents the status of the project after this workshop - [here](https://github.com/mzlnk/project-ignythe/tree/02f235cc9fd71368f94b5d6fa06391406d07d78a)
+
 ---
 
 ## Review the business requirements 👀
