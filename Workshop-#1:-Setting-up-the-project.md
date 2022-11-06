@@ -399,7 +399,10 @@ To see what tasks are executed and in which order - add `--info` parameter to th
 To run all tests from all subprojects - run the following command from the root project directory:
 ```bash
 gradle check
-```  
+```
+
+#### Source code
+You can view the source code for this sandbox - [here](https://github.com/mzlnk/project-ignythe/tree/02f235cc9fd71368f94b5d6fa06391406d07d78a/gradle-sandbox)  
 ---
 
 ## Setting up the project 📦
