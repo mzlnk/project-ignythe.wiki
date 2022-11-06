@@ -429,7 +429,9 @@ In our case, we need to create the following Gradle subprojects for the componen
 - `payment-service`
 - `auth-service`
 
-#### Creating module for `shop-service`
+#### Creating module for **shop-service** 🎥
+*🎥 This part was done during live coding during workshops 🎥*
+ 
 Due to the fact that we want to create a module in our gradle project (called `project`), we will use New Module wizard from IntelliJ instead of New Project wizard:
 1. Right-click on `project` directory in Project Explorer and choose `New`->`Module`:
    ![Screenshot 2022-11-06 at 20 45 22](https://user-images.githubusercontent.com/44784576/200191640-6a3deada-0bdc-4527-9ea8-2fb3622a0bf2.png)
@@ -446,6 +448,8 @@ project-ignythe
   ∟ payment-service
   ∟ shop-service
 ```
+
+You can view the source code for this step - [here](https://github.com/mzlnk/project-ignythe/tree/11c0ff8fd844150b724d8e8465b9127a2a0bed23/project)
 
 ---
 
