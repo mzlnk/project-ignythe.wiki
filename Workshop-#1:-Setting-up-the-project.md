@@ -522,7 +522,9 @@ public class PaymentModule {
 
 ---
 
-## Building first REST API with Spring Boot ☑️
+## Building first REST API with Spring Boot 🎥
+*🎥 This part was done during live coding during workshops 🎥*
+
 First of all, we will provide an implementation for `shop-service`.
 
 ### Create project structure
@@ -540,6 +542,119 @@ project
 ### Create domain objects
 In the next step, let's define some domain objects that will be used in our service.
 
-...
+```java
+package project.ignythe.shopservice.domain.item;
 
-🚧 _This part will be available after workshops_ 🚧
+import java.util.UUID;
+
+public record Item(UUID id, String name, int amount) {
+}
+```
+
+We created a domain object for shop item that contains the identifier, name of the item and its available amount in the shop.
+
+### Create service component
+Now, we will create a component that will handle our items' data - let's call it `ItemService`.
+```java
+package project.ignythe.shopservice.domain.item;
+
+import java.util.List;
+import java.util.UUID;
+
+public class ItemService {
+
+    private final List<Item> items;
+
+    public ItemService() {
+        this.items = initializeItems();
+    }
+
+    public List<Item> list() {
+        return items;
+    }
+
+    private List<Item> initializeItems() {
+        return List.of(
+                new Item(UUID.randomUUID(), "Apple", 10),
+                new Item(UUID.randomUUID(), "Orange", 20),
+                new Item(UUID.randomUUID(), "Pear", 35)
+        );
+    }
+}
+```
+
+What we have done here:
+1. Created field that hold list of `Item` objects
+2. Created private method that initializes some stub items (until we provide the repository layer)
+3. Created public method that lists all available items
+
+### Create module for initializing item components as Spring beans
+To inject our `ItemService` component as a Spring one, we need to declare it as a bean. One way of achieving this is to create separate class annotated with `@Configuration` and provide method annotated with `@Bean` that creates instance of `ItemService` type.
+```java
+package project.ignythe.shopservice.domain.item;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class ItemModule {
+
+    @Bean
+    public ItemService itemService() {
+        return new ItemService();
+    }
+
+}
+```
+
+### Define controller for exposing API
+Last step is to create a controller component that will define all REST API endpoints we want to have exposed
+```java
+package project.ignythe.shopservice.api;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import project.ignythe.shopservice.domain.item.Item;
+import project.ignythe.shopservice.domain.item.ItemService;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/items")
+public class ItemController {
+
+    private ItemService itemService;
+
+    public ItemController(ItemService itemService) {
+        this.itemService = itemService;
+    }
+
+    @GetMapping
+    public ResponseEntity<List<Item>> list() {
+        var items = itemService.list();
+        return ResponseEntity.ok(items);
+    }
+
+}
+```
+
+What we have done here:
+1. Created `ItemController` class annotated with:
+   - `@Controller` to tell Spring that this is a controller component
+   - `@RequestMapping("/items") to tell Spring that this controller exposes endpoints with path starting with `/items` (e.g. `http://localhost:8080/items/{itemId}`
+2. Created field that stores reference to `ItemService` component
+3. Created constructor that takes `ItemService` as a parameter (Spring will handle dependency injection here itself due to `@Controller` annotation present that makes automatically the controller a Spring bean)
+4. Created method `list()` annotated with `@GetMapping` that tells Spring that this method should be used if we call `GET /items` endpoint (e.g. `GET http://localhost:8080/items`)
+5. Make method `list()` return `ResponseEntity.ok(items)` that make our endpoint return HTTP 200 response with list of items in the response body.
+
+### Run the application
+We can run our `shop-service` application in two ways:
+1. Using IntelliJ IDEA by clicking green arrow available in `ShopServiceApplication` class
+   ![Screenshot 2022-11-06 at 21 29 52](https://user-images.githubusercontent.com/44784576/200193577-a71f1090-7531-497d-b621-960835c58495.png)
+2. Using gradle task run from `project` directory:
+   ```bash
+   gradle :shop-service:bootRun
+   ```
+
