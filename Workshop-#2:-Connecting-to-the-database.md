@@ -270,6 +270,7 @@ public class ItemsController {
     }
 
     // this method defines `POST /items` endpoint
+    @PostMapping
     public ResponseEntity<ItemResponse> create(@ResponseBody CreateItemRequest createRequest) {
         var createdItem = itemService.create(createRequest);
         return new ResponseEntity<>(createdItem, HttpStatus.CREATED);
