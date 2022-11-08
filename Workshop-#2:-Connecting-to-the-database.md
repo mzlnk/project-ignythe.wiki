@@ -282,7 +282,89 @@ public class ItemsController {
 
 #### Spring profiles
 
+Spring profiles provide a way to segregate parts of your application configuration and make it available in certain environments. We can also configure our Spring components to be created only when the certain profile is active (via `@Profile` annotation).
+
+Usage:
+```java
+@Configuration
+public class PaymentModule {
+   
+    @Profile("local")
+    public PaymentProvider stubPaymentProvider() {
+        return new StubPaymentProvider();
+    }
+
+    @Profile("!local")
+    public PaymentProvider defaultPaymentProvider() {
+        return new CreditCardPaymentProvider();
+    }
+
+}
+```
+
+**How to enable Spring profiles:**
+
+You can enable specific Spring profiles by the following ways:
+1. In application properties:
+   ```yml
+   spring:
+     profiles:
+       active: local
+   ```
+2. Via system variable:
+   ```
+   -Dspring.profiles.active=local
+   ```
+3. Via environment variable:
+   ```
+   SPRING_PROFILES_ACTIVE=local
+   ```
+
 #### Configuration properties
+
+Every Spring Boot application can be configured via so-called application properties. They are helpful if we want to provide e.g. some credentials or application-related configs like thread pool size, etc. Application properties also support spring profiles - we can have separate config files for every profile.
+
+**Structure**
+
+Application properties can be stored either in `PROPERTIES` or `YAML` format:
+
+Sample `application.properties` config:
+```properties
+spring.datasource.url=jdbc:h2:mem:db;DB_CLOSE_DELAY=-1
+spring.datasource.username=sa
+spring.datasource.password=sa
+```
+
+Sample `application.yml` config:
+```yaml
+spring:
+  datasource:
+    url: jdbc:h2:mem:db;DB_CLOSE_DELAY=-1
+    username: sa
+    password: sa
+```
+
+**Location**
+
+Application properties are located under `resources` folder:
+
+![Screenshot 2022-11-08 at 23 32 21](https://user-images.githubusercontent.com/44784576/200690316-16f8dd22-3851-4fc6-96be-4709472b04cd.png)
+
+**Profiles**
+
+We can create separate application properties files for every profile we have in our application. Spring identifies config file by its name, so we only need to create a config file with the proper name: `application-<profile_name>.yml`/`application-<profile_name>.properties`.
+
+Then we will have list of config files in our `resources` folder:
+```
+src
+∟ main
+  ∟ java
+  ∟ resources
+    ∟ application.yml
+    ∟ application-local.yml
+    ∟ application-dev.yml
+    ∟ application-prod.yml
+```
 
 ---
 
