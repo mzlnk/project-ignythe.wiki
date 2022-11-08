@@ -372,19 +372,83 @@ src
 
 #### What ORM stands for?
 
+ORM stands for object-relation mapping and it is a technique for converting data between type systems (here: database system) using object-oriented programming languages. This creates, in effect, a "virtual object database" that can be used from within the programming language.
+
 #### What Hibernate is
+
+Hibernate is ORM framework for Java.
 
 #### Spring Data JPA vs Hibernate
 
+Hibernate is an JPA (Java Persistence API) specific implementation whereas Spring Data JPA is just a data access abstraction. Therefore Spring Data JPA can use Hibernate under the hood but it can also use another JPA provider.
+
 #### Entity
 
-@Column
+Entity is a Java object representing data that can be persisted to the databases. Entity as a class represents a table in a database and each instance of the class represents a row in a table.
+
+Sample `@Entity` class:
+```java
+@Entity
+@Table(name = "items")
+public class Item {
+
+    @Id
+    @GeneratedValue(strategy=GenerationType.AUTO)
+    private Long id;
+
+   @Column(name = "name")
+   private String name;
+
+   @Column(name = "description")
+   private String description;
+
+}
+```
+
+There are also some useful annotation that can help us define our model:
+
+**`@Column`**
+
+`@Column` annotation is used to provide additional details related to the column (e.g. column name, size, etc.).
+
+Usage:
+
+```java
+@Column(name="name", length=50, unique=true)
+private String name;
+```
+
+**`@Id`**
+
+`@Id` annotation is used to indicate that the given field represents the primary key in a table in the database. This annotation is used together with `@GeneratedValue` which describes the way of generating new IDs.
+
+**`@GeneratedValue`**
+
+`@GeneratedValue` is used to define the way of creating new identifiers. There are available four of them:
+- `AUTO`
+- `TABLE`
+- `SEQUENCE`
+- `IDENTITY`
+
+Usage:
+```java
+private static final String SEQUENCE = "items_seq";
 
 @Id
+@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = SEQUENCE)
+@SequenceGenerator(name = SEQUENCE, sequenceName = SEQUENCE, allocationSize = 1)
+private Long id;
+```
 
-@GeneratedValue
 
-@Enumerated
+**`@Enumerated`**
+`@Enumerated` annotation is used to configure how we want to store our enum values. Enums are stored by ordinal by default (if we do not provide any explicit configuration) - however, we can specify by this annotation to store them by their name.
+
+Usage:
+```java
+@Enumerated(EnumType.STRING)
+private UnitType unitType;
+```
 
 #### Relationships in databases
 
