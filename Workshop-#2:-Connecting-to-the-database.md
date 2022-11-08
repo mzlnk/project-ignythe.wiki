@@ -452,13 +452,28 @@ private UnitType unitType;
 
 #### Relationships in databases
 
-One to one
+A relationship between tables in a database is a connection between them where rows in one table can relate to the rows in the other one (there is an association between them).
 
-One to many
+Example:
 
-Many to one
+![Untitled Diagram drawio](https://user-images.githubusercontent.com/44784576/200699168-24b792b9-4d79-4499-8092-07ee24fcec0e.png)
 
-Many to many
+**Types of relationships**
+
+One to one:
+
+![Untitled Diagram drawio (1)](https://user-images.githubusercontent.com/44784576/200699457-5d519a5b-34f2-43ed-bb68-54f7d79c39f0.png)
+
+
+One to many / Many to one:
+
+![Untitled Diagram drawio (2)](https://user-images.githubusercontent.com/44784576/200699577-18ce730c-21ec-4639-bb9b-1f69c8630f22.png)
+
+
+Many to many:
+
+![Untitled Diagram drawio (3)](https://user-images.githubusercontent.com/44784576/200699846-99d3302e-5611-4181-b8b5-5417d6563320.png)
+
 
 #### Repositories
 
