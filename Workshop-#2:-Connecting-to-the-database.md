@@ -132,32 +132,151 @@ public class PaymentService {
 }
 ```
 
-#### Useful Spring annotations
+#### Useful Spring annotations in first REST API application
+
+Here you can find some useful annotations that are commonly used in Spring Boot application that exposes REST API
 
 `@Component`
+
 This annotation is used to mark class as a Spring component. In other words, we are telling Spring that it should create object of this class during application startup and put it in Spring IoC container as a bean.
 
 Usage:
 ```java
 @Component
-public class ItemStorage {
+public class ItemService {
 
     private final ItemRepository itemRepository;
 
-    public ItemStorage(ItemRepository itemRepository) {
+    public ItemService(ItemRepository itemRepository) {
         this.itemRepository = itemRepository;
     }
 
 }
 ```
 
+`@Service`
+
+This annotation has the same functionality as the `@Component` - Spring create bean of a class annotated with it during application startup. The only difference is the fact that `@Service` annotation is used to indicate that our class represents a service.
+
+Usage:
+```java
 @Service
+public class ItemService {
 
-@RestController
+    private final ItemRepository itemRepository;
 
-@RequestMapping
+    public ItemService(ItemRepository itemRepository) {
+        this.itemRepository = itemRepository;
+    }
 
+}
+```
+
+`@Configuration` & `@Bean`
+
+These annotations are used for bean creation purposes (reminder: bean is an object of some type created and injected to Spring IoC container during application startup).
+
+The `@Configuration` class is used to annotate a class that consists of beans, so basically it tells Spring to scan such a class and invoke methods annotated with `@Bean` to create instances of the objects that will be later inject into IoC container then.
+
+Usage:
+```java
 @Configuration
+public class ItemModule {
+
+    @Bean
+    public ItemService itemService(ItemRepository itemRepository) {
+        return new ItemService(itemRepository);
+    }
+
+}
+```
+
+`@RestController`
+
+This annotation is used for defining REST endpoints that will be exposed by our application. Additionally, Spring IoC container will automatically create a bean of such annotated class, so we don't need to explicitly create an instance of a controller - it will be done automatically.
+
+Usage:
+```java
+@RestController
+@RequestMapping("/items")
+public class ItemsController {
+
+    private final ItemService;
+
+    public ItemsController(ItemService itemService) {
+        this.itemService = itemService;
+    }
+   
+    @GetMapping
+    public ResponseEntity<List<ItemResponse>> list() {
+        return ResponseEntity.ok(itemService.list());
+    }
+
+}
+```
+
+
+`@RequestMapping`
+
+This annotation is used to define a path for the controller (so for all endpoints defined in it). Therefore, we can easily separate the common part of all endpoints defined in a controller.
+
+Usage:
+```java
+@RestController
+@RequestMapping("/items")
+public class ItemsController {
+
+    private final ItemService;
+
+    public ItemsController(ItemService itemService) {
+        this.itemService = itemService;
+    }
+   
+    // this method defines `GET /items` endpoint
+    @GetMapping
+    public ResponseEntity<List<ItemResponse>> list() {
+        return ResponseEntity.ok(itemService.list());
+    }
+
+    // this method defines `GET /items/{id}` endpoint
+    @GetMapping("/{id}")
+    public ResponseEntity<ItemResponse> get(@PathVariable String id) {
+        return ResponseEntity.ok(itemService.list());
+    }
+
+}
+```
+
+`@GetMapping`, `@PutMapping`, `@PostMapping`, `DeleteMapping`
+
+These annotations are used to define the HTTP method for defined requests in the controller.
+
+Usage:
+```java
+@RestController
+@RequestMapping("/items")
+public class ItemsController {
+
+    private final ItemService;
+
+    public ItemsController(ItemService itemService) {
+        this.itemService = itemService;
+    }
+   
+    // this method defines `GET /items` endpoint
+    @GetMapping
+    public ResponseEntity<List<ItemResponse>> list() {
+        return ResponseEntity.ok(itemService.list());
+    }
+
+    // this method defines `POST /items` endpoint
+    public ResponseEntity<ItemResponse> create(@ResponseBody CreateItemRequest createRequest) {
+        var createdItem = itemService.create(createRequest);
+        return new ResponseEntity<>(createdItem, HttpStatus.CREATED);
+    }
+
+}
+```
 
 
 #### Spring profiles
