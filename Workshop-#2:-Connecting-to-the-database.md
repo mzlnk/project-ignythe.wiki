@@ -625,6 +625,8 @@ public class ItemModule {
 
 Now, we need to create analogical components for `Basket` domain.
 
+_This part will available after workshops_ 📽
+
 #### Connect everything together
 
 _This part will available after workshops_ 📽
