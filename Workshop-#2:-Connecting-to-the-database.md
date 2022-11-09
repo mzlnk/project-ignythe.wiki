@@ -625,13 +625,13 @@ public class ItemModule {
 
 Now, we need to create analogical components for `Basket` domain.
 
-First, create classes that will represent `Basket` and `BasketItem` entities.
-```java
+#### Connect everything together
 
-
-#### Connecting everything together
+_This part will available after workshops 📽
 
 #### Running application
+
+_This part will available after workshops 📽
 
 Access H2 database via UI
 
