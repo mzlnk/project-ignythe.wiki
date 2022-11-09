@@ -512,9 +512,31 @@ public interface CrudRepository<T, ID extends Serializable> extends Repository<T
 
 #### What we want to achieve
 
-[db scheme]
+![Untitled Diagram drawio (4)](https://user-images.githubusercontent.com/44784576/200705706-c64cf0fb-f4e5-4c76-b7bd-ced55df81b81.png)
+
 
 #### Gradle dependencies
+
+We need to add the following dependencies in shop-service `build.gradle` to use Spring Data JPA and embedded H2 database for local development purposes:
+```gradle
+dependencies {
+    // ...
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa:2.7.5'
+    testImplementation 'com.h2database:h2:2.1.214'
+}
+```
+
+#### Configuring data source
+
+In the next step, we need to configure our data source. We will use in-memory H2 database for local development purposes. To configure it properly, add the following lines in `application.yml` file located under `resources` directory (if does not exist - create a new file or rename the existing `application.properties` to `application.yml`).
+
+```yml
+spring:
+  datasource:
+    url: jdbc:h2:mem:db;DB_CLOSE_DELAY=-1
+    username: sa
+    password: sa
+```
 
 #### Persistence layer for shop items
 
