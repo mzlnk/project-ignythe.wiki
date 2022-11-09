@@ -517,12 +517,14 @@ public interface CrudRepository<T, ID extends Serializable> extends Repository<T
 
 #### Gradle dependencies
 
-We need to add the following dependencies in shop-service `build.gradle` to use Spring Data JPA and embedded H2 database for local development purposes:
+We need to add the following dependencies in shop-service `build.gradle` to use Spring Data JPA and embedded H2 database for local development purposes. We will also use Lombok to avoid unnecessary java boilerplate.
 ```gradle
 dependencies {
     // ...
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa:2.7.5'
     implementation 'com.h2database:h2:2.1.214'
+    
+    compileOnly 'org.projectlombok:lombok:1.18.24'
 }
 ```
 
@@ -540,9 +542,11 @@ spring:
 
 #### Persistence layer for shop items
 
-Let's refactor our existing `Item` class to make it from record to JPA entity:
+Let's refactor our existing `Item` class to make it from record to JPA entity. We will use Lombok to generate getters and setters (via `@Getter` and `@Setter` annotations.
 ```java
 @Entity
+@Getter
+@Setter
 @Table(name = "ITEMS")
 public class Item {
 
@@ -565,6 +569,8 @@ public class Item {
     @Column(name = "UNIT_TYPE")
     @Enumerated(EnumType.STRING)
     private UnitType unitType;
+
+    // getters and setters
 
 }
 ```
@@ -615,7 +621,13 @@ public class ItemModule {
 }
 ```
 
-#### Domain layer for stock
+#### Domain layer for basket and basket items
+
+Now, we need to create analogical components for `Basket` domain.
+
+First, create classes that will represent `Basket` and `BasketItem` entities.
+```java
+
 
 #### Connecting everything together
 
