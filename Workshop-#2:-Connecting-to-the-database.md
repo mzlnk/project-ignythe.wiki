@@ -627,11 +627,11 @@ Now, we need to create analogical components for `Basket` domain.
 
 #### Connect everything together
 
-_This part will available after workshops 📽
+_This part will available after workshops_ 📽
 
 #### Running application
 
-_This part will available after workshops 📽
+_This part will available after workshops_ 📽
 
 Access H2 database via UI
 
