@@ -4,7 +4,6 @@ Workshop #2 is about revising the Spring basics from previous workshop and learn
 - Spring Data JPA
 - H2 database
 - CRUD
-- REST API
 
 
 ## Source code 🗃
