@@ -477,9 +477,34 @@ Many to many:
 
 #### Repositories
 
-JpaRepository
+Spring Data JPA provides a repository abstraction in form of a `Repository` interface. It takes the domain class to manage as well as the id type of the domain class as type arguments. This interface is the core one and it is used mostly as a marker interface to capture the types to work with (entity type and ID type). There are plenty of other interfaces that extends the core `Repository` one and they provide more sophisticated functionalities related to data management.
 
-CrudRepository
+What's more, we don't need to worry about its implementation when we define repositories for entities in our application. We just need to define the interface that extends the `Repository` one (or any more sophisticated one) and Spring Data JPA automatically generates the proper implementation during runtime.
+
+**`CrudRepository`**
+
+The `CrudRepository` provides sophisticated CRUD functionality for the entity class that is being managed. The following list consists of some of most common methods that this interface provides:
+
+```java
+public interface CrudRepository<T, ID extends Serializable> extends Repository<T, ID> {
+
+    <S extends T> S save(S entity);
+    T findOne(ID primaryKey);
+    Iterable<T> findAll();
+    Long count();
+    void delete(T entity);
+    boolean exists(ID primaryKey);
+    
+    // ...
+}
+```
+
+- `<S extends T> S save(S entity)` - saves given entity
+- `T findOne(ID primaryKey)` - returns the entity identified by the given id\
+- `Iterable<T> findAll()` - returns all entities
+- `Long count()` - returns the number of entities
+- `void delete(T entity)` - deletes the given entity
+- `boolean exists(ID primaryKey)` - indicates whether an entity with the given id exists
 
 
 ---
