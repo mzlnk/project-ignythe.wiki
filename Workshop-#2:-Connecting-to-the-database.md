@@ -522,7 +522,7 @@ We need to add the following dependencies in shop-service `build.gradle` to use 
 dependencies {
     // ...
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa:2.7.5'
-    testImplementation 'com.h2database:h2:2.1.214'
+    implementation 'com.h2database:h2:2.1.214'
 }
 ```
 
@@ -539,6 +539,81 @@ spring:
 ```
 
 #### Persistence layer for shop items
+
+Let's refactor our existing `Item` class to make it from record to JPA entity:
+```java
+@Entity
+@Table(name = "ITEMS")
+public class Item {
+
+    private static final String SEQUENCE = "ITEMS_SEQ";
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @SequenceGenerator(name = SEQUENCE, sequenceName = SEQUENCE, initialValue = 1)
+    private Long id;
+
+    @Column(name = "NAME")
+    private String name;
+
+    @Column(name = "DESCRIPTION")
+    private String description;
+
+    @Column(name = "UNIT_PRICE")
+    private BigDecimal unitPrice;
+    
+    @Column(name = "UNIT_TYPE")
+    @Enumerated(EnumType.STRING)
+    private UnitType unitType;
+
+}
+```
+
+Secondly, create `ItemRepository` interface that extends from `JpaRepository` to have some useful methods provided like e.g. listing all entities.
+
+```java
+public interface ItemRepository extends JpaRepository<Item, Long> {
+
+}
+```
+
+In the last step, let's align our `ItemService` and `ItemModule` to use created `ItemRepository` component.
+
+```java
+public class ItemService {
+
+    private final ItemRepository itemRepository;
+
+    public ItemService(ItemRepository itemRepository) {
+        this.itemRepository = itemRepository;
+    }
+
+    public List<Item> list() {
+        return itemRepository.findAll();
+    }
+
+    public Item create(Item item) {
+        return itemRepository.save(item);
+    }
+
+    public void deleteById(Long id) {
+        itemRepository.deleteById(id);
+    }
+
+}
+```
+
+```java
+@Configuration
+public class ItemModule {
+
+    @Bean
+    public ItemService itemService(ItemRepository itemRepository) {
+        return new ItemService(itemRepository);
+    }
+
+}
+```
 
 #### Domain layer for stock
 
