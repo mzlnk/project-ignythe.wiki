@@ -570,8 +570,6 @@ public class Item {
     @Enumerated(EnumType.STRING)
     private UnitType unitType;
 
-    // getters and setters
-
 }
 ```
 
@@ -625,7 +623,106 @@ public class ItemModule {
 
 Now, we need to create analogical components for `Basket` domain.
 
-_This part will available after workshops_ 📽
+```java
+@Entity
+@Getter
+@Setter
+@Builder
+@Table(name = "BASKETS")
+@NoArgsConstructor
+@AllArgsConstructor
+public class Basket {
+
+    private static final String SEQUENCE = "BASKETS_SEQ";
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @SequenceGenerator(name = SEQUENCE, sequenceName = SEQUENCE, initialValue = 1)
+    private Long id;
+
+    @Column(name = "NAME")
+    private String name;
+
+    @OneToMany(mappedBy = "basket")
+    private Set<BasketItem> basketItems;
+
+}
+```
+
+As you can notice, we defined one-to-many relationship with basket items (one basket can contain many basket items) via `@OneToMany` annotation. We also used the `mappedBy` property to tell Hibernate which variable we are using to represent the parent class in our child class (as our relationship will be bidirectional).
+
+The `BasketItem` entity:
+```java
+@Entity
+@Getter
+@Setter
+@Builder
+@Table(name = "BASKET_ITEMS")
+@NoArgsConstructor
+@AllArgsConstructor
+public class BasketItem {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne
+    private Item item;
+
+    @ManyToOne
+    private Basket basket;
+
+}
+```
+
+Let's also see how we can implement the `BasketStorage` to manage both baskets and basket items:
+```java
+public class BasketStorage {
+
+    private final BasketRepository basketRepository;
+    private final BasketItemRepository basketItemRepository;
+    private final ItemService itemService;
+
+    public BasketStorage(BasketRepository basketRepository, BasketItemRepository basketItemRepository, ItemService itemService) {
+        this.basketRepository = basketRepository;
+        this.basketItemRepository = basketItemRepository;
+        this.itemService = itemService;
+    }
+
+    public Basket getById(Long id) {
+        return basketRepository.findById(id)
+                .orElseThrow(() -> new BasketNotFoundException(id));
+    }
+
+    public Basket createBasket(BasketCreateRequest createRequest) {
+        var basket = Basket.builder()
+                .name(createRequest.name())
+                .build();
+        return basketRepository.save(basket);
+    }
+
+    public BasketItem createBasketItem(Long basketId, BasketItemCreateRequest createRequest) {
+        var item = itemService.getById(createRequest.itemId());
+        var basket = getById(basketId);
+
+        var basketItem = BasketItem.builder()
+                .item(item)
+                .basket(basket)
+                .build();
+
+        return basketItemRepository.save(basketItem);
+    }
+
+}
+```
+
+Other classes created in this module:
+- `BasketItemRepository`
+- `BasketRepository`
+- `BasketModule`
+- `BasketNotFoundException`
+
+All of them can be found here [TBD: link]
 
 #### Connect everything together
 
