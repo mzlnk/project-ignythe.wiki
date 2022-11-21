@@ -774,7 +774,7 @@ public record BasketCreateRequest(String name) {
 }
 ```
 
-```
+```java
 public record BasketItemCreateRequest(Long itemId) {
 }
 ```
@@ -782,7 +782,3 @@ public record BasketItemCreateRequest(Long itemId) {
 #### Running application
 
 _This part will available after workshops_ 📽
-
-Access H2 database via UI
-
-Access H2 database via IntelliJ IDEA
