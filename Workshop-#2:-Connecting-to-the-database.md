@@ -726,7 +726,58 @@ All of them can be found here [TBD: link]
 
 #### Connect everything together
 
-_This part will available after workshops_ 📽
+Now we have both domain ready to use: basket and item. Let's create some endpoints that will provide us a possibility to e.g. create a new basket, add some items or list them:
+
+```java
+@RestController
+@RequestMapping("/baskets")
+public class BasketController {
+
+    private final BasketStorage basketStorage;
+
+    public BasketController(BasketStorage basketStorage) {
+        this.basketStorage = basketStorage;
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Basket> get(@PathVariable Long id) {
+        var basket = basketStorage.getById(id);
+        return ResponseEntity.ok(basket);
+    }
+
+    @PostMapping
+    public ResponseEntity<Basket> createItem(@RequestBody BasketCreateRequest createRequest) {
+        var createdBasket = basketStorage.createBasket(createRequest);
+        return new ResponseEntity<>(createdBasket, HttpStatus.CREATED);
+    }
+
+    @GetMapping("/{id}/items")
+    public ResponseEntity<Collection<BasketItem>> listItems(@PathVariable Long id) {
+        var items = basketStorage.getById(id).getBasketItems();
+        return ResponseEntity.ok(items);
+    }
+
+    @PostMapping("/{id}/items")
+    public ResponseEntity<BasketItem> createItem(@PathVariable(name = "id") Long basketId,
+                                                 @RequestBody BasketItemCreateRequest createRequest) {
+        var createdItem = basketStorage.createBasketItem(basketId, createRequest);
+        return new ResponseEntity<>(createdItem, HttpStatus.CREATED);
+    }
+
+}
+```
+
+You can see additional classes: `BasketCreateRequest` and `BasketItemCreateRequest`. They are so-called DTO classes that define here the data which we need to provide to call the proper endpoints (here: define request body for POST requests). Tip: java records are the best fit to define DTOs :)
+
+```java
+public record BasketCreateRequest(String name) {
+}
+```
+
+```
+public record BasketItemCreateRequest(Long itemId) {
+}
+```
 
 #### Running application
 
