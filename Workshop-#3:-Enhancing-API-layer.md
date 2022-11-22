@@ -107,20 +107,38 @@ Each HTTP response contains:
 
 ## Building efficient REST API layer with Spring Boot
 
+Now let's dig into code and see how we can write readable and easily extensible REST APIs in Spring Boot.
+
 ### Use DTOs for both request body and responses
+
+This part will available after workshops 📽
 
 ### Delegate all business logic to the service layer
 
+This part will available after workshops 📽
+
 ### Handle errors
 
+This part will available after workshops 📽
+
 ### Apply Swagger
+
+This part will available after workshops 📽
 
 ---
 
 ## Building scalable domain-driven application
 
+Apart from the REST API layer, we should also take care of rest of the project components to make the whole system scalable and maintainable. Therefore, one of the ways is to properly group code/components by their functionality into so-called domains.
+
 ### Group code by domain
+
+This part will available after workshops 📽
 
 ### Apply proper component visibility
 
+This part will available after workshops 📽
+
 ### One responsibility per component
+
+This part will available after workshops 📽
