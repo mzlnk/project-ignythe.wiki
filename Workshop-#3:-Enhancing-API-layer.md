@@ -48,7 +48,28 @@ A full list of HTTP status codes can be found on https://developer.mozilla.org/e
 
 ### HTTP request structure
 
+Let's take a sample GET request:
+```text
+https://api.example.com:3000/shop/v1/items?category=fruits
+```
+
+and decompose it into the parts:
+- `http://` - request protocol (http or https)
+- `api.example.com` - host
+- `3000` - port (for `http` default port is `80` and for `https` is `443`)
+- `/shop/v1/items` - request URI
+- `?category=fruits` - query params
+
+Additionally, an HTTP request can contain:
+- request body (it can be in plain text, x-www-form-urlencoded, binary, JSON, etc.)
+- request headers
+
 ### HTTP response structure
+
+Each HTTP response contains:
+- response headers
+- response body
+- HTTP status code
 
 ---
 
