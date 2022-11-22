@@ -79,13 +79,29 @@ Each HTTP response contains:
 
 According to [Red Hat](https://www.redhat.com/en/topics/api/what-is-a-rest-api), REST API (also known as RESTful API) is an application programming interface (API or web API) that conforms to the constraints of REST architectural style and allows for interaction with RESTful web services. REST stands for representational state transfer and was created by computer scientist Roy Fielding.
 
-An API is a set of definitions and protocols for building and integrating application software. It’s sometimes referred to as a contract between an information provider and an information consumer.
+An API is a set of definitions and protocols for building and integrating application software. It’s sometimes referred to as a contract between an information provider and its consumer.
 
 ### How to build a good REST API
 
+Let's see what rules we should follow to build an understandable and efficient REST API.
+
 #### Use HTTP methods to describe an action
 
-#### Endpoint to describe a resource
+You should NOT use any verbs in the request URI in a designed REST API. This should be done by using the proper HTTP method (see HTTP methods table for more details).
+
+Bad practice:
+```
+GET http://api.example.com/shop/v1/list-items
+POST http://api.example.com/shop/v1/items/create
+```
+
+Good practice:
+```
+GET http://api.example.com/shop/v1/items
+POST http://api.example.com/shop/v1/items
+```
+
+#### Request URI to describe a resource
 
 #### Use kebab-case for endpoint naming
 
