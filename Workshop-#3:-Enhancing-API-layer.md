@@ -165,7 +165,30 @@ It tells us to retrieve maximum of 100 items but skipping the first 300 ones
 
 #### Versioning
 
+You should also consider providing support for API versioning. For example, you want to offer a breaking change in your system that will change system behavior but you have to keep the contract established with your current API. Therefore, you can create version two of the API that will have a new contract with the consumer while the old one stays untouched.
+
+Example:
+```
+GET http://api.example.com/shop/v1/items
+GET http://api/example.com/shop/v2/items
+```
+
 #### Standardized error responses
+
+You should also provide a unified and consistent response structure for any errors returned by your API (e.g. the client errors or the server ones) because lots of consumers of your API can be other systems that not understand like human. Therefore, standardized error responses can be very helpful for consumers to easily provide error handling on their side.
+
+Example:
+```json
+{
+    "type": "http://api.example.com/errors/v1/item-not-found",
+    "title": "Item Not Found",
+    "detail": "Item with id '12' not found",
+    "status": 404
+    "instance": "/items/12"
+}
+```
+
+More details about designing problem responses can be found in RFC document at https://www.rfc-editor.org/rfc/rfc7807.
 
 ---
 
