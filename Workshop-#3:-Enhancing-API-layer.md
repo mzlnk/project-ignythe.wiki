@@ -138,7 +138,30 @@ You should always return proper status code that informs about the actual status
 
 #### Query params for filtering
 
+For reading data requests (the GET ones) you can provide filtering support using query parameters instead of e.g. creating a new endpoint.
+
+Bad practice:
+```
+GET http://api.example.com/shop/v1/fruit-items
+GET http://api.example.com/shop/v1/items/fruit-and-vegetables
+```
+
+```
+GET http://api.example.com/shop/v1/items?type=fruit
+GET http://api.example.com/shop/v1/items?type=fruit&type=vegetable
+```
+
 #### Support pagination
+
+You can also consider providing support for pagination - especially if you expect large amount of items returned in a responses for reading specific data. Pagination parameters consists of two properties:
+- `limit`: how many entries should be returned in response
+- `offset`: number of entries that should be skipped before selecting records
+
+Example:
+```
+GET http://api.example.com/shop/v1/items?limit=100&offset=300
+```
+It tells us to retrieve maximum of 100 items but skipping the first 300 ones
 
 #### Versioning
 
