@@ -8,7 +8,7 @@ Workshop #2 is about revising the Spring basics from previous workshop and learn
 
 ## Source code 🗃
 
-You can find the source code that represents the status of the project after this workshop - TBA
+You can find the source code that represents the status of the project after this workshop - [here](https://github.com/mzlnk/project-ignythe/tree/df96c026dcef6633e054c2a5caba4adef5a58b5d)
 
 ---
 
