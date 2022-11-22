@@ -44,7 +44,7 @@ HTTP response status codes indicate the result of the processed HTTP request. Th
 - `4xx`: Client error responses
 - `5xx`: Server error responses
 
-A full list of HTTP status codes can be found on https://developer.mozilla.org/en-US/docs/Web/HTTP/Status site.
+A full list of HTTP status codes can be found at https://developer.mozilla.org/en-US/docs/Web/HTTP/Status site.
 
 ### HTTP request structure
 
@@ -103,9 +103,38 @@ POST http://api.example.com/shop/v1/items
 
 #### Request URI to describe a resource
 
+The request URI should always describe the resource which you will manage (the HTTP method indicates in which way). It is also important to design proper resource nesting.
+
+Bad practice:
+```
+GET http://api.example.com/shop/v1/items/by-id/1
+GET http://api.example.com/shop/v1/items/employees
+```
+
+Good practice:
+```
+GET http://api.example.com/shop/v1/items/1
+GET http://api.example.com/shop/v1/basket/items
+```
+
 #### Use kebab-case for endpoint naming
 
+You should use kebab-case naming convention while building request URIs to keep good readability.
+
+Bad practice:
+```
+GET http://api.example.com/shop/v1/shopEmployees
+GET http://api.example.com/shop/v1/shop_employees
+```
+
+Good practice:
+```
+GET http://api.example.com/shop/v1/shop-employees
+```
+
 #### Return proper status codes
+
+You should always return proper status code that informs about the actual status (e.g. if request has been processed successfully or client provided invalid data in request body). You can find a full list of status codes with detailed descriptions at https://developer.mozilla.org/en-US/docs/Web/HTTP/Status site.
 
 #### Query params for filtering
 
