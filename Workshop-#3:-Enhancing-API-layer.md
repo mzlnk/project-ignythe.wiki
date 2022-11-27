@@ -347,6 +347,41 @@ When the API consumer provides such an invalid request body for this endpoint, t
 
 ### Handle errors
 
+You might have noticed that if you e.g. try to access the non-existing item (via its ID) you get an HTTP 500 Internal Server Error instead of the expected HTTP 404 Not Found one that automatically informs you that an item for a given ID does not exist. Let's see how we can achieve it to return a proper error response in this case.
+
+First, let's see what is the implemented behavior for accessing a non-existent item in an `ItemService`:
+```java
+public class ItemService {
+
+    // ...
+
+    public Item getById(Long id) {
+        return itemRepository.findById(id)
+                .orElseThrow(() -> new ItemNotFoundException(id));
+    }
+
+    // ...
+
+}
+```
+
+We can see that the proper exception is thrown. Therefore, we need to provide a mechanism to handle this exception and return proper error response based on it.
+
+We can achieve it by providing a component annotated with `@RestControllerAdvice` that will consists of handlers for all of the exceptions we expect to be thrown in our app. Due to the fact that handling error responses is strictly related to the presentation layer, let's put our component in `api.error` package:
+
+```java
+@RestControllerAdvice
+public class ExceptionControllerAdvice {
+
+    @ExceptionHandler(BasketNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleException(BasketNotFoundException ex) {
+        var error = new ErrorResponse("Basket Not Found", ex.getMessage());
+        return new ResponseEntity<>(error, HttpStatus.NOT_FOUND);
+    }
+
+}
+```
+
 
 
 ### Apply Swagger
