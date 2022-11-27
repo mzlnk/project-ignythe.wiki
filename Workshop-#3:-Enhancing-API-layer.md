@@ -387,7 +387,12 @@ We can see here that our `ExceptionControllerAdvice` component consists of one m
 
 ### Apply Swagger
 
-This part will available after workshops 📽
+The last action item that will make our REST API more efficient and (most of all) more readable - is proper API documentation. Therefore, we will use Swagger to provide descriptions for the endpoints our application exposes.
+
+First, we need to add dependency via `build.gradle` in order to use Swagger:
+```gradle
+implementation 'org.springdoc:springdoc-openapi-ui:1.6.13'
+```
 
 ---
 
