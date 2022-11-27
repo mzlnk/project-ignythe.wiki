@@ -382,6 +382,7 @@ public class ExceptionControllerAdvice {
 }
 ```
 
+We can see here that our `ExceptionControllerAdvice` component consists of one method `handleException(BasketNotFoundException ex)` annotated with `@Exceptionhandler`. This annotation tells Spring to use this method to handle a given exception if thrown during the handling request and return the proper response body to the API consumer (via returned `ResponseEntity` object). We can do the same thing for other exceptions as well.
 
 
 ### Apply Swagger
