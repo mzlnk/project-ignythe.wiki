@@ -11,7 +11,7 @@ This workshop
 
 ## Source code 🗃
 
-You can find the source code that represents the status of the project after this workshop - TBD
+You can find the source code that represents the status of the project after this workshop - [here](https://github.com/mzlnk/project-ignythe/tree/92afae71f76ad9d9619b8fa11f35fa2b2fd75713)
 
 ---
 
