@@ -394,6 +394,10 @@ First, we need to add dependency via `build.gradle` in order to use Swagger:
 implementation 'org.springdoc:springdoc-openapi-ui:1.6.13'
 ```
 
+The library works out-of-the-box - therefore, if we run our application now, we will be able to access two endpoints:
+- `http://localhost:8080/v3/api-docs` that returns information about the API the application exposes in JSON format (more about OpenAPI Specification you can find [here](https://swagger.io/specification/)
+- `http://localhost:8080/swagger-ui/index.html that provides API documentation in friendly UI format
+
 ---
 
 ## Building scalable domain-driven application
