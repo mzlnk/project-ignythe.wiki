@@ -340,11 +340,14 @@ We can see that we used three new annotations here:
 - `@NotBlank` - the validation will fail (proper exception will be thrown) if the provided value is a blank string
 - `@Positive` - the validation will fail (proper exception will be thrown) if the provided value is not a positive number
 
+You can find all annotations available for validation purposes here:
+https://docs.jboss.org/hibernate/beanvalidation/spec/2.0/api/javax/validation/constraints/package-summary.html
+
 When the API consumer provides such an invalid request body for this endpoint, they will receive an HTTP 400 Bad Request response with a default error response body. We will learn how to customize this error response body in the next chapter *Handling errors*.
 
 ### Handle errors
 
-This part will available after workshops 📽
+
 
 ### Apply Swagger
 
