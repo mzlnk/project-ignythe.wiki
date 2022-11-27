@@ -245,7 +245,57 @@ We can see that our controller defines a POST request for creating a new item. I
 
 ### Delegate all business logic to the service layer
 
-This part will available after workshops 📽
+Our controllers are part of the presentation layer. Therefore, they should not implement any business logic (e.g. connecting to a database, making some computations, etc.) but delegate these actions to a service layer.
+
+Let's see an example:
+```java
+@RestController
+@RequestMapping("/baskets")
+public class BasketController {
+
+    private final BasketStorage basketStorage;
+    private final BasketMapper basketMapper;
+    private final BasketItemMappper basketItemMappper;
+
+    public BasketController(BasketStorage basketStorage, BasketMapper basketMapper, BasketItemMappper basketItemMappper) {
+        this.basketStorage = basketStorage;
+        this.basketMapper = basketMapper;
+        this.basketItemMappper = basketItemMappper;
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<BasketResponse> get(@PathVariable Long id) {
+        var basket = basketStorage.getById(id);
+        return ResponseEntity.ok(basketMapper.toBasketResponse(basket));
+    }
+
+    @PostMapping
+    public ResponseEntity<BasketResponse> create(@RequestBody BasketCreateRequest createRequest) {
+        var createdBasket = basketStorage.createBasket(createRequest);
+        return new ResponseEntity<>(basketMapper.toBasketResponse(createdBasket), HttpStatus.CREATED);
+    }
+
+    @GetMapping("/{id}/items")
+    public ResponseEntity<Collection<BasketItemResponse>> listItems(@PathVariable Long id) {
+        var items = basketStorage.getById(id).getBasketItems()
+                .stream()
+                .map(basketItemMappper::toBasketItemResponse)
+                .toList();
+
+        return ResponseEntity.ok(items);
+    }
+
+    @PostMapping("/{id}/items")
+    public ResponseEntity<BasketItemResponse> createItem(@PathVariable(name = "id") Long basketId,
+                                                         @RequestBody BasketItemCreateRequest createRequest) {
+        var createdItem = basketStorage.createBasketItem(basketId, createRequest);
+        return new ResponseEntity<>(basketItemMappper.toBasketItemResponse(createdItem), HttpStatus.CREATED);
+    }
+
+}
+```
+
+We can see here that the `BasketController` exposes endpoints for managing baskets and basket items but all the logic is delegated to a `BasketStorage` via proper methods. The controller itself is responsible only for handling requests and returning the response to the consumers in a proper format.
 
 ### Handle errors
 
