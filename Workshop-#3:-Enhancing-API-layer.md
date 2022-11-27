@@ -297,6 +297,51 @@ public class BasketController {
 
 We can see here that the `BasketController` exposes endpoints for managing baskets and basket items but all the logic is delegated to a `BasketStorage` via proper methods. The controller itself is responsible only for handling requests and returning the response to the consumers in a proper format.
 
+### Providing validation
+
+We can also implement some validation of the data we expect from an API consumer to prevent accepting data that make no sense (e.g. rejecting negative value for the price of an item). To not reinvent the wheel, we can use the `javax-validation` library or ready-to-use `spring-boot-starter-validation` spring-boot starter that consists of the `javax-validation`.
+
+To do so, let's add a proper dependency in our `build.gradle` file in the `dependencies` section (the newest version of the starter can be found [here](https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-validation):
+```gradle
+implementation 'org.springframework.boot:spring-boot-starter-validation:2.7.5'
+```
+
+Now, let's use the library features to provide a proper validation for one of the endpoints:
+```java
+@RestController
+@RequestMapping("/items")
+public class ItemController {
+
+    private final ItemService itemService;
+
+    public ItemController(ItemService itemService) {
+        this.itemService = itemService;
+    }
+
+    @PostMapping
+    public ResponseEntity<Item> create(@RequestBody @Valid ItemCreateRequest createRequest) {
+        var createdItem = itemService.create(createRequest);
+        return new ResponseEntity<>(createdItem, HttpStatus.CREATED);
+    }
+
+}
+```
+
+```java
+public record ItemCreateRequest(@NotBlank String name,
+                                String description,
+                                @Positive BigDecimal unitPrice,
+                                UnitType unitType) {
+}
+```
+
+We can see that we used three new annotations here:
+- `@Valid` - it tells Spring that the object we are consuming as a request body should be validated
+- `@NotBlank` - the validation will fail (proper exception will be thrown) if the provided value is a blank string
+- `@Positive` - the validation will fail (proper exception will be thrown) if the provided value is not a positive number
+
+When the API consumer provides such an invalid request body for this endpoint, they will receive an HTTP 400 Bad Request response with a default error response body. We will learn how to customize this error response body in the next chapter *Handling errors*.
+
 ### Handle errors
 
 This part will available after workshops 📽
