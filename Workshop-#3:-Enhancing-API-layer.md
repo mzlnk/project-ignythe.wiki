@@ -212,7 +212,36 @@ Now let's dig into code and see how we can write readable and easily extensible 
 
 ### Use DTOs for both request body and responses
 
-This part will available after workshops 📽
+First of all, we should avoid accepting or returning domain objects in our API via controllers. If we did this (e.g. return domain object for GET request), we wouldn't be able to make changes in our domain (e.g. add additional property) without changing the response returned by our API. 
+
+Therefore, we can provide additional types used only by the controller that describe the structure of incoming requests and returned responses by our API. From a technical point of view, we can use so-called DTOs (Data Transfer Objects) whose purpose is to hold the data we want to transfer between layers (here: from the presentation layer to an API consumer). 
+
+Let's see an example:
+```java
+public ResponseEntity<BasketResponse> create(@RequestBody BasketCreateRequest createRequest) {
+        var createdBasket = basketStorage.createBasket(createRequest);
+        return new ResponseEntity<>(basketMapper.toBasketResponse(createdBasket), HttpStatus.CREATED);
+    }
+```
+
+```java
+public record BasketCreateRequest(String name) {
+}
+```
+
+```java
+public record BasketResponse(Long id,
+                             String name,
+                             List<BasketItemDetails> items) {
+
+    public record BasketItemDetails(String name,
+                                    String description) {
+    }
+
+}
+```
+
+We can see that our controller defines a POST request for creating a new item. It consumes data whose structure is defined by the `BasketCreateRequest` and returns a response described by the `BasketResponse`. Implementing an endpoint in such way, we are able to freely modify our `Basket` domain object and still keep the same input and output of the POST endpoint.
 
 ### Delegate all business logic to the service layer
 
