@@ -234,11 +234,20 @@ Apart from the REST API layer, we should also take care of rest of the project c
 
 ### Group code by domain
 
-This part will available after workshops 📽
+To create maintainable application code, we can follow the convention to group components' code by the domain they are related to. Such a grouping makes the code more readable and still maintainable in terms of structure, especially when our application grows and contains hundreds of classes.
 
-### Apply proper component visibility
+Let's see an simple example how we can structure code of our shop-service:
 
-This part will available after workshops 📽
+![Screenshot 2022-11-27 at 17 42 42](https://user-images.githubusercontent.com/44784576/204148579-6580b4e8-1cfb-4a08-b3b1-78afd65caf6e.png)
+
+Here we can see two top-level groups:
+- `api` package that represents the presentation layer
+- `domain` package that represents the domain layer (including service and persistence layer)
+
+Then the domain layer itself is grouped by the features:
+- `item` that consists of all components related to managing items in the app
+- `basket` that consists of all components related to managing baskets in the app (including basket items)
+
 
 ### One responsibility per component
 
@@ -292,8 +301,6 @@ We can see that this implementation of the controller is responsible for:
 - exposing an endpoint for creating a new basket
 - delegating handling creating a new basket to a `BasketStorage`
 - mapping response returned from `BasketStorage` to a proper format defined in API docs via `BasketMapper`
-- returning the response with proper HTTP status code
+- returning the response with the proper HTTP status code
 
-These all aspects are related to a responsibilities of presentation layer.
-
-This part will available after workshops 📽
+These all aspects are related to the responsibilities of the presentation layer.
