@@ -396,7 +396,82 @@ implementation 'org.springdoc:springdoc-openapi-ui:1.6.13'
 
 The library works out-of-the-box - therefore, if we run our application now, we will be able to access two endpoints:
 - `http://localhost:8080/v3/api-docs` that returns information about the API the application exposes in JSON format (more about OpenAPI Specification you can find [here](https://swagger.io/specification/)
-- `http://localhost:8080/swagger-ui/index.html that provides API documentation in friendly UI format
+- `http://localhost:8080/swagger-ui/index.html` that provides API documentation in friendly UI format
+
+As might have noticed, the generated API docs does not contain much information about the endpoints just the default ones. Let's see how we can customize them.
+
+#### `@Operation` annotation
+
+This annotation can be used to provide additional information (like description) for a given endpoint. It is used on the endpoint method.
+
+Example:
+```java
+@Operation(description = "Create a new basket")
+@PostMapping
+public ResponseEntity<BasketResponse> create(@RequestBody BasketCreateRequest createRequest) {
+    var createdBasket = basketStorage.createBasket(createRequest);
+    return new ResponseEntity<>(basketMapper.toBasketResponse(createdBasket), HttpStatus.CREATED);
+}
+```
+
+Result in Swagger UI:
+
+![Screenshot 2022-11-27 at 19 19 54](https://user-images.githubusercontent.com/44784576/204152718-eed2680a-1399-4fb3-9fc1-1e0b9fe9641e.png)
+
+
+#### `ApiResponses` annotation
+
+This annotation (along with `@ApiResponse` one) can be used to provide additional information about the responses that can be returned from a given endpoint. It is used on the endpoint method.
+
+Example:
+```java
+@ApiResponses({
+            @ApiResponse(description = "Successfully created basket",
+                    responseCode = "201",
+                    content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE, schema = @Schema(implementation = BasketResponse.class))
+            ),
+            @ApiResponse(description = "Failed to create basket",
+                    responseCode = "400",
+                    content = @Content(mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE, schema = @Schema(implementation = ErrorResponse.class))
+            ),
+            @ApiResponse(description = "Unauthorized attempt to create basket",
+                    responseCode = "401",
+                    content = @Content(mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE, schema = @Schema(implementation = ErrorResponse.class))
+            ),
+    })
+    @PostMapping
+    public ResponseEntity<BasketResponse> create(@RequestBody BasketCreateRequest createRequest) {
+        var createdBasket = basketStorage.createBasket(createRequest);
+        return new ResponseEntity<>(basketMapper.toBasketResponse(createdBasket), HttpStatus.CREATED);
+    }
+```
+
+Result in Swagger UI:
+
+![Screenshot 2022-11-27 at 19 19 24](https://user-images.githubusercontent.com/44784576/204152707-a351219b-a279-468d-a61b-0f664c8f8618.png)
+
+#### `@Schema` annotation
+
+This annotation is used to provide additional information for objects/fields in response/request body of the exposed endpoints. It is used either on a DTO class related to the API object or class field.
+
+Example:
+```java
+@Schema(description = "Details of basket")
+public record BasketResponse(@Schema(description = "Basket identifier", example = "1") Long id,
+                             @Schema(description = "Basket name", example = "Apple") String name,
+                             List<BasketItemDetails> items) {
+
+    public record BasketItemDetails(String name,
+                                    String description) {
+    }
+
+}
+```
+
+Result in Swagger UI:
+
+![Screenshot 2022-11-27 at 19 24 05](https://user-images.githubusercontent.com/44784576/204152870-c6a44d9e-bd88-4879-82a7-c02205c261f1.png)
+
 
 ---
 
