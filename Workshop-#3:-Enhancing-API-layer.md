@@ -242,4 +242,58 @@ This part will available after workshops 📽
 
 ### One responsibility per component
 
+We should always try to create components that are responsible for doing one thing - it makes the application structure more readable and a lot easier to test. As a result, we have reusable parts that we can use to create application flows (e.g. create an item, read list of items in a basket, etc.).
+
+Here is an example of a `BasketController`. This is a controller, so it is a part of a presentation layer. Therefore, it should be responsible only for handling requests from a user and providing a response in a proper format. It should not contain any code that is strictly related to business logic (e.g. creating a new entry in a database).
+
+```java
+@RestController
+@RequestMapping("/baskets")
+public class BasketController {
+
+    private final BasketStorage basketStorage;
+    private final BasketMapper basketMapper;
+    private final BasketItemMappper basketItemMappper;
+
+    public BasketController(BasketStorage basketStorage, BasketMapper basketMapper, BasketItemMappper basketItemMappper) {
+        this.basketStorage = basketStorage;
+        this.basketMapper = basketMapper;
+        this.basketItemMappper = basketItemMappper;
+    }
+
+    @Operation(description = "Create a new basket")
+    @ApiResponses({
+            @ApiResponse(description = "Successfully created basket",
+                    responseCode = "201",
+                    content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE, schema = @Schema(implementation = BasketResponse.class))
+            ),
+            @ApiResponse(description = "Failed to create basket",
+                    responseCode = "400",
+                    content = @Content(mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE, schema = @Schema(implementation = ErrorResponse.class))
+            ),
+            @ApiResponse(description = "Unauthorized attempt to create basket",
+                    responseCode = "401",
+                    content = @Content(mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE, schema = @Schema(implementation = ErrorResponse.class))
+            ),
+    })
+    @PostMapping
+    public ResponseEntity<BasketResponse> create(@RequestBody BasketCreateRequest createRequest) {
+        var createdBasket = basketStorage.createBasket(createRequest);
+        return new ResponseEntity<>(basketMapper.toBasketResponse(createdBasket), HttpStatus.CREATED);
+    }
+
+     // other endpoints implementation in an analogical way
+
+}
+```
+
+We can see that this implementation of the controller is responsible for:
+- providing API documentation via Swagger annotation
+- exposing an endpoint for creating a new basket
+- delegating handling creating a new basket to a `BasketStorage`
+- mapping response returned from `BasketStorage` to a proper format defined in API docs via `BasketMapper`
+- returning the response with proper HTTP status code
+
+These all aspects are related to a responsibilities of presentation layer.
+
 This part will available after workshops 📽
