@@ -19,13 +19,26 @@ You can find the source code that represents the status of the project after thi
 
 ### Unit tests
 
+Unit test is a type of software test where a single part of the software is verified. The purpose is to validate that each unit of the software code performs as expected. Unit tests are written by developers during the coding phase and exist along with the application code (e.g. in the separate `test` package, etc.). Such tests isolate the particular section of code and verify its correctness. Therefore, it is much easier to build stable applications from such tested components knowing that these parts themselves are working properly.
+
 ### Integration tests
+
+Integration tests (also: IT tests) verify the correctness of integration between components (that are already fully tested with unit tests). Therefore, they focus on checking if there is proper communication between them, if they are not clashing together, etc. They are also slower than unit tests because usually they need to have some application context brought up (e.g. Spring context), etc.
 
 ### End-to-end tests
 
+End-to-end tests (also: E2E tests) focus on verifying the full application workflow - from the beginning to the end. They are much heavier than integration or unit tests because they can cover several services that are communicating with each other to implement some flow.
+
 ### Performance tests
 
+Performance tests (also: load tests) focus on verifying if the developed application works properly under high traffic, for example. Therefore, such tests can generate fake traffic (e.g. in form of HTTP requests made to the API) and check if the application responds correctly and fast enough.
+
 ### More and more tests...
+
+There are also other types of testing you can provide during designing the application. However, the tests mentioned above are the most common ones which you can find in almost every project.
+
+More about different types of tests:
+https://www.geeksforgeeks.org/types-software-testing/
 
 ---
 
