@@ -60,6 +60,51 @@ https://www.geeksforgeeks.org/types-software-testing/
 
 ### Writing tests with Groovy
 
+Groovy is perfect for writing tests in your application thanks to its syntax and the features it provides. However, these are only words - so let's compare the sample test written in Java using JUnit5 and the same one but in Groovy using Spock (more about Spock in the next chapter).
+
+Let's assume we have a sample component that verifies if a number is positive.
+```
+java
+public class NumberUtils {
+
+    public static boolean isPositive(int number) {
+        return number > 0;
+    }
+}
+```
+
+The test for the `isPositive(int number)` method written in Java using JUnit5:
+```java
+public class NumberUtilsTest {
+
+    @Test
+    void testIsPositive() {
+        assertFalse(NumberUtils.isPositive(-1));
+        assertFalse(NumberUtils.isPositive(0));
+        assertTrue(NumberUtils.isPositive(5));
+    }
+
+}
+```
+
+The same test but written in Groovy using Spock:
+```groovy
+class NumerUtilsSpec extends Specification {
+
+    void "should test if number is positive"() {
+        expect:
+        NumberUtils.isPositive(number) == expectedResult
+
+        where:
+        number || expectedResult
+        -1     || false
+        0      || false
+        5      || true
+    }
+
+}
+```
+
 ### Documentation
 
 You can find more information in the official documentation that can be found here:
