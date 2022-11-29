@@ -62,6 +62,10 @@ https://www.geeksforgeeks.org/types-software-testing/
 
 ### Documentation
 
+You can find more information in the official documentation that can be found here:
+
+https://docs.groovy-lang.org/next/html/documentation/
+
 ---
 
 ## Spock
