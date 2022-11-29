@@ -48,11 +48,32 @@ According to the [official site](https://groovy-lang.org/), Groovy is a powerful
 
 ### Why is it perfect for testing?
 
-
+Groovy provides some features that make writing tests much easier and quicker.
 
 #### Default imports
 
+Default imports are the imports that Groovy language provides by default. The below ones are added automatically:
+- `import java.lang.*`
+- `import java.util.*`
+- `import java.io.*`
+- `import java.net.*`
+- `import groovy.lang.*`
+- `import groovy.util.*`
+- `import java.math.BigInteger`
+- `import java.math.BigDecimal`
+
 #### No semicolons required
+
+Semicolons at the end of the line can be omitted in Groovy, if the line contains only a single statement.
+
+The 
+```groovy
+void foo() {
+    int a = 1
+    int b = 2
+    setC(a + b)
+}
+```
 
 #### Auto-generated getters and setters
 
