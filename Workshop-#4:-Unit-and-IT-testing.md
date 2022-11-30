@@ -64,17 +64,6 @@ Default imports are the imports that Groovy language provides by default. The be
 
 #### No semicolons required
 
-Semicolons at the end of the line can be omitted in Groovy, if the line contains only a single statement.
-
-The 
-```groovy
-void foo() {
-    int a = 1
-    int b = 2
-    setC(a + b)
-}
-```
-
 #### Auto-generated getters and setters
 
 #### Support for collections
@@ -162,6 +151,53 @@ https://docs.groovy-lang.org/next/html/documentation/
 ## Let's write some tests
 
 ### Setup
+
+First, we need to add proper dependencies to have both Groovy and Spock supported in our Gradle project (via `build.gradle` file).
+```gradle
+// Spock
+implementation platform('org.apache.groovy:groovy-bom:4.0.5')
+implementation 'org.apache.groovy:groovy'
+
+testImplementation platform("org.spockframework:spock-bom:2.3-groovy-4.0")
+testImplementation "org.spockframework:spock-core"
+testImplementation "org.spockframework:spock-junit4"
+```
+
+We also want to write some integration tests that we want to have in different source set. Therefore, let's declare it (also in `build.gradle` file):
+```gradle
+sourceSets {
+    integrationTest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+        compileClasspath += sourceSets.test.output
+        runtimeClasspath += sourceSets.test.output
+    }
+}
+
+configurations {
+    integrationTestImplementation.extendsFrom implementation
+    integrationTestImplementation.extendsFrom testImplementation
+    integrationTestRuntimeOnly.extendsFrom testRuntimeOnly
+}
+```
+
+Next step is to register new task for running integration tests:
+```gradle
+tasks.register('integrationTest', Test) {
+    testClassesDirs = sourceSets.integrationTest.output.classesDirs
+    classpath = sourceSets.integrationTest.runtimeClasspath
+
+    shouldRunAfter test
+    useJUnitPlatform()
+}
+
+check.dependsOn integrationTest
+```
+
+Lastly, we need to provide one additional dependency that will be used only in integration tests and it is related to IT tests in Spring Boot.
+```gradle
+integrationTestImplementation "org.spockframework:spock-spring"
+```
 
 ### Unit tests
 
