@@ -64,13 +64,23 @@ Default imports are the imports that Groovy language provides by default. The be
 
 #### No semicolons required
 
+🎥 _This part will be available after workshops_ 🎥
+
 #### Auto-generated getters and setters
+
+🎥 _This part will be available after workshops_ 🎥
 
 #### Support for collections
 
+🎥 _This part will be available after workshops_ 🎥
+
 #### GStrings
 
+🎥 _This part will be available after workshops_ 🎥
+
 #### Safe navigation operator
+
+🎥 _This part will be available after workshops_ 🎥
 
 ### Writing tests with Groovy
 
@@ -120,7 +130,7 @@ class NumerUtilsSpec extends Specification {
 
 ### Documentation
 
-You can find more information in the official documentation that can be found here:
+You can find more information about Groovy in the official documentation that can be found here:
 
 https://docs.groovy-lang.org/next/html/documentation/
 
@@ -134,17 +144,33 @@ https://docs.groovy-lang.org/next/html/documentation/
 
 #### Fixture methods
 
+🎥 _This part will be available after workshops_ 🎥
+
 #### Blocks
+
+🎥 _This part will be available after workshops_ 🎥
 
 #### Implicit assertions 
 
+🎥 _This part will be available after workshops_ 🎥
+
 #### Mocking
+
+🎥 _This part will be available after workshops_ 🎥
 
 #### Data pipes
 
+🎥 _This part will be available after workshops_ 🎥
+
 #### Datatables
 
+🎥 _This part will be available after workshops_ 🎥
+
 ### Documentation
+
+You can find more information about Spock in the official documentation that can be found here:
+
+https://spockframework.org/spock/docs/1.1/all_in_one.html
 
 ---
 
@@ -201,5 +227,9 @@ integrationTestImplementation "org.spockframework:spock-spring"
 
 ### Unit tests
 
+🎥 _This part will be available after workshops_ 🎥
+
 ### Integration tests
+
+🎥 _This part will be available after workshops_ 🎥
 
