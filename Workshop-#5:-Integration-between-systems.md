@@ -47,7 +47,7 @@ You can find the source code that represents the status of the project after thi
 ### `payment-service` overview:
 
 **Exposed HTTP REST API:**
-- `GET /payments/{paymentId} - get payment with given ID
+- `GET /payments/{paymentId}` - get payment with given ID
 - `POST /payments` - create a new payment
 - `PUT /payments/{paymentId}` - update payment with given ID
 
